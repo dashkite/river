@@ -6,18 +6,18 @@ import {
 } from "@dashkite/joy/type"
 
 each = curry binary do ->
-  
+
   ( Generic.make "each" )
-  
+
     .define [ Function, isReactive ], ( f, i ) ->
       f.call @, x for await x from i
       undefined
-        
+
     .define [ Function, isIterable ], ( f, i ) ->
       Iterator
         .from i
         .forEach f.bind @
-        
+
     .define [ Function, Array ], ( f, ax ) ->
       ax.forEach f.bind @
 

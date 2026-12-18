@@ -6,19 +6,19 @@ import {
 } from "@dashkite/joy/type"
 
 take = curry binary do ->
-  
+
   ( Generic.make "take" )
-  
+
     .define [ Function, isReactive ], ( predicate, i ) ->
       for await x from i
-        break if ! predicate.call @, x
+        break if !predicate.call @, x
         yield x
-        
+
     .define [ Function, isIterable ], ( predicate, i ) ->
       Iterator
         .from i
         .takeWhile predicate.bind @
-      
+
     .define [ Function, Array ], ( predicate, ax ) ->
       ax.values().takeWhile predicate
 
@@ -27,12 +27,12 @@ take = curry binary do ->
       for await x from i
         yield x
         break if ++count >= n
-        
+
     .define [ Number, isIterable ], ( n, i ) ->
       Iterator
         .from i
         .take n
-      
+
     .define [ Number, Array ], ( n, ax ) ->
       ax
         .values()

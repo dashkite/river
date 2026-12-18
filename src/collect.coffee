@@ -6,13 +6,13 @@ import {
 } from "@dashkite/joy/type"
 
 collect = unary do ->
-  
+
   ( Generic.make "collect" )
-  
+
     .define [ isReactive ], ( i ) -> x for await x from i
-        
+
     .define [ isIterable ], ( i ) -> Array.from i
-        
+
     .define [ Array ], ( array ) -> array
 
 export { collect }

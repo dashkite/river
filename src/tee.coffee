@@ -16,7 +16,7 @@ tee = unary do ->
           right.push value
           yield value
 
-      [ 
+      [
         left = BufferedReactor.make j
         right = BufferedReactor.make j
       ]
@@ -29,7 +29,7 @@ tee = unary do ->
           right.push value
           yield value
 
-      [ 
+      [
         left = BufferedIterator.make j
         right = BufferedIterator.make j
       ]

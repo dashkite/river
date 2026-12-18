@@ -6,22 +6,22 @@ import {
 } from "@dashkite/joy/type"
 
 tap = curry binary do ->
-  
+
   ( Generic.make "tap" )
-  
+
     .define [ Function, isReactive ], ( f, i ) ->
       for await x from i
         f.call @, x
         yield x
-        
+
     .define [ Function, isIterable ], ( f, i ) ->
       Iterator
         .from i
         .map tee f.bind @
-        
+
     .define [ Function, Iterator ], ( f, i ) ->
       i.map tee f.bind @
-      
+
     .define [ Function, Array ], ( f, ax ) ->
       ax
         .values()

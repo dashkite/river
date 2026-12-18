@@ -8,13 +8,13 @@ import {
 isAny = -> true
 
 reduce = curry ternary do ->
-  
+
   ( Generic.make "reduce" )
 
     .define [ isAny, Function, isReactive ], ( seed, reducer, i ) ->
       result = seed
       for await x from i
-        result = reducer.call @, result, x 
+        result = reducer.call @, result, x
       result
 
     .define [ isAny, Function, isIterable ], ( seed, reducer, i ) ->

@@ -14,13 +14,13 @@ class IteratorQueue extends Iterator
       throw new Error "attempt to enqueue with a closed queue"
     @
 
-  dequeue: -> 
-    if buffer.length > 0 
+  dequeue: ->
+    if buffer.length > 0
       @buffer.shift()
     else
       throw new Error "attempt to dequeue from an empty queue"
 
-  close: -> 
+  close: ->
     @closed = true
     @
 

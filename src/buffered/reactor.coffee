@@ -1,12 +1,12 @@
 class BufferedReactor
 
-  @make: ( i ) -> Object.assign ( new @ ), { i, buffer: [] }
+  @make: ( i ) -> Object.assign ( new @ ), { i, buffer: []}
 
   push: ( value ) -> @buffer.push value
 
   next: ->
 
-    until ( @buffer.length > 0 ) || ( result?.done == true ) 
+    until ( @buffer.length > 0 ) || ( result?.done == true )
       result = await @i.next()
 
     if @buffer.length > 0

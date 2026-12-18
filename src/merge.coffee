@@ -8,9 +8,9 @@ import {
 done = ( x ) -> x?.done == true
 
 merge = curry binary do ->
-  
+
   ( Generic.make "merge" )
-  
+
     .define [ isReactive, isReactive ], ( i, j ) ->
 
       # TODO use await using when available
@@ -19,13 +19,13 @@ merge = curry binary do ->
       j = j[ Symbol.asyncIterator ]()
 
       while !(( done p ) && ( done q ))
-        if ! done p
+        if !done p
           p = await i.next()
-          yield p.value unless done p
-        if ! done q
+          yield p.value if !( done p )
+        if !done q
           q = await j.next()
-          yield q.value unless done q
-        
+          yield q.value if !( done q )
+
     .define [ isIterable, isIterable ], ( i, j ) ->
 
       # TODO use await using when available
@@ -33,12 +33,12 @@ merge = curry binary do ->
       j = Iterator.from j
 
       while !(( done p ) && ( done q ))
-        if ! done p
+        if !done p
           p = i.next()
-          yield p.value unless done p
-        if ! done q
+          yield p.value if !( done p )
+        if !done q
           q = j.next()
-          yield q.value unless done q
+          yield q.value if !( done q )
 
 export { merge }
-export default merge        
+export default merge

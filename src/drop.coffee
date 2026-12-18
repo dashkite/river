@@ -6,9 +6,9 @@ import {
 } from "@dashkite/joy/type"
 
 drop = curry binary do ->
-  
+
   ( Generic.make "drop" )
-  
+
     .define [ Function, isReactive ], ( predicate, i ) ->
       skipping = true
       for await x from i
@@ -16,12 +16,12 @@ drop = curry binary do ->
         skipping = false
         yield x
       return
-        
+
     .define [ Function, isIterable ], ( predicate, i ) ->
       Iterator
         .from i
         .dropWhile predicate.bind @
-      
+
     .define [ Function, Array ], ( predicate, ax ) ->
       array
         .values()
@@ -31,12 +31,12 @@ drop = curry binary do ->
       count = 0
       yield x for await x from i when count++ >= n
       return
-        
+
     .define [ Number, isIterable ], ( n, i ) ->
       Iterator
         .from i
         .drop n
-      
+
     .define [ Number, Array ], ( n, ax ) ->
       ax
         .values()

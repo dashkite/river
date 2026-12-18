@@ -2,7 +2,7 @@ import assert from "@dashkite/assert"
 import {test, success} from "@dashkite/amen"
 import print from "@dashkite/amen-console"
 
-import { 
+import {
   all
   any
   collect
@@ -10,7 +10,7 @@ import {
   each
   find
   group
-  map 
+  map
   merge
   partition
   IteratorQueue
@@ -60,7 +60,7 @@ do ->
       test "iterator"
       test "reactor"
     ]
-    
+
     test "any", [
       test "iterator"
       test "reactor"
@@ -69,11 +69,11 @@ do ->
     test "collect", [
 
       test "iterator", ->
-        assert.deepEqual [ 1, 2 ], 
+        assert.deepEqual [ 1, 2 ],
           collect [ 1, 2 ].values()
 
       test "reactor", ->
-        assert.deepEqual [ 1, 2 ], 
+        assert.deepEqual [ 1, 2 ],
           await collect resolving [ 1, 2 ]
     ]
 
@@ -83,7 +83,7 @@ do ->
         assert.deepEqual [ 3, 4 ], collect drop 2, [ 1..4 ]
 
       test "reactor", ->
-        assert.deepEqual [ 3, 4 ], 
+        assert.deepEqual [ 3, 4 ],
           await collect drop 2, resolving [ 1..4 ]
     ]
 
@@ -102,7 +102,7 @@ do ->
         assert.equal 6, x
     ]
 
-    test "find", do -> 
+    test "find", do ->
 
       # for testing short-circuit
       x = undefined
@@ -117,7 +117,7 @@ do ->
 
         test "reactor", ->
           x = 1
-          assert.equal 2, 
+          assert.equal 2,
             await find even, resolving integers()
           assert.equal 3, x
 
@@ -133,7 +133,7 @@ do ->
       test "iterator", [
 
         test "function", ->
-          assert.deepEqual [ 2, 4, 6 ], 
+          assert.deepEqual [ 2, 4, 6 ],
             collect map double, [ 1..3 ]
 
         test "method", ->
@@ -144,7 +144,7 @@ do ->
               map Name::append
               collect
             ]
-          
+
           foo = new Name "foo"
           assert.deepEqual [ "1-foo", "2-foo", "3-foo" ],
             foo.appendAll [ 1..3 ]
@@ -152,7 +152,7 @@ do ->
       ]
 
       test "reactor", ->
-        assert.deepEqual [ 2, 4, 6 ], 
+        assert.deepEqual [ 2, 4, 6 ],
           await collect map double, resolving [ 1..3 ]
 
     ]
@@ -216,7 +216,7 @@ do ->
 
     test "partition", [
 
-      test "iterator", -> 
+      test "iterator", ->
         # prove that we can handle one-time use iterators
         source = [ 1..4 ].values()
         [ evens, odds ] = partition even, source
@@ -226,7 +226,7 @@ do ->
       test "reactor", ->
         [ evens, odds ] = partition even, resolving [ 1..4 ]
         assert.deepEqual [ 2, 4 ], await collect evens
-        assert.deepEqual [ 1, 3 ], await collect odds    
+        assert.deepEqual [ 1, 3 ], await collect odds
 
     ]
 
@@ -249,7 +249,7 @@ do ->
     test "resolve", [
 
       test "iterable", ->
-        assert.deepEqual [ 1..5 ], 
+        assert.deepEqual [ 1..5 ],
           await collect resolve promised [ 1..5 ]
 
       test "reactive"
@@ -273,11 +273,11 @@ do ->
       [
 
         test "iterator", ->
-          assert.deepEqual [ 1, 1, 2, 2 ], 
+          assert.deepEqual [ 1, 1, 2, 2 ],
             collect spread clone, [ 1, 2 ]
 
         test "reactor", ->
-          assert.deepEqual [ 1, 1, 2, 2 ], 
+          assert.deepEqual [ 1, 1, 2, 2 ],
             await collect spread clone, resolving [ 1, 2 ]
 
       ]
@@ -290,11 +290,11 @@ do ->
     test "take", [
 
       test "iterator", ->
-        assert.deepEqual [ 1, 2, 1, 2 ], 
+        assert.deepEqual [ 1, 2, 1, 2 ],
           collect take 4, cycle [ 1, 2 ]
 
       test "reactor", ->
-        assert.deepEqual [ 1, 2, 1, 2 ], 
+        assert.deepEqual [ 1, 2, 1, 2 ],
           await collect take 4, resolving cycle [ 1, 2 ]
 
     ]
@@ -331,8 +331,8 @@ do ->
 
     test "unique", [
       test "iterator", ->
-        assert.deepEqual [ 1, 2 ], 
-          collect unique [ 1, 1, 2, 2 ]        
+        assert.deepEqual [ 1, 2 ],
+          collect unique [ 1, 1, 2, 2 ]
       test "reactor"
     ]
 
